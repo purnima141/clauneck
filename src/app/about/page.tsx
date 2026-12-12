@@ -1,106 +1,90 @@
 import type { Metadata } from "next";
-import { AnimatedCounter } from "@/components/AnimatedCounter";
-import { FadeIn } from "@/components/FadeIn";
+import { FadeInView } from "@/components/motion/FadeInView";
+import { SpotlightCard } from "@/components/motion/SpotlightCard";
+import { GrowthInquirySection } from "@/components/sections/GrowthInquirySection";
+import { TrustBar } from "@/components/sections/TrustBar";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { AGENCY_PRINCIPLES, SITE_CONFIG } from "@/data/agency-data";
+import { getBreadcrumbSchema, getOrganizationSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: "About Us",
+  title: "About Us — Digital Growth Partner Studio",
   description:
-    "Learn about Clauneck Technologies - Surat's premier IT company.",
+    "Learn how Clauneck Technologies unites Brand Building, Website & Application Development, and Digital Marketing into one accountable Digital Growth Partner pod.",
+  alternates: {
+    canonical: "/about",
+  },
+  openGraph: {
+    title: `About Us | ${SITE_CONFIG.companyName}`,
+    description:
+      "Meet the Digital Growth Partner studio combining brand identity, Next.js & mobile engineering, and performance marketing.",
+    url: `${SITE_CONFIG.domain}/about`,
+    type: "website",
+  },
 };
 
 export default function AboutPage() {
   return (
-    <main style={{ paddingTop: "120px", minHeight: "60vh" }}>
-      <section
-        className="hero"
-        style={{ minHeight: "auto", padding: "40px 0 60px" }}
-      >
-        <div className="container">
-          <FadeIn className="section-header" style={{ marginBottom: "2rem" }}>
-            <span className="section-badge">Who We Are</span>
-            <h1 style={{ fontSize: "3rem" }}>
-              Building Digital Futures from Surat
+    <main>
+      <JsonLd data={getOrganizationSchema()} />
+      <JsonLd
+        data={getBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "About", path: "/about" },
+        ])}
+      />
+
+      <section className="border-b border-hairline bg-dot-grid py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <FadeInView className="max-w-3xl">
+            <span className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-accent">
+              About {SITE_CONFIG.companyName}
+            </span>
+            <h1 className="mt-3 text-4xl font-extrabold tracking-[-0.03em] text-primary sm:text-5xl">
+              Your full-lifecycle Digital Growth Partner—from brand spark to scale.
             </h1>
-          </FadeIn>
-
-          <div style={{ maxWidth: "800px", margin: "0 auto" }}>
-            <p
-              style={{
-                fontSize: "1.15rem",
-                color: "var(--text-secondary)",
-                lineHeight: 1.8,
-                marginBottom: "2rem",
-              }}
-            >
-              Clauneck Technologies is a premier IT services company based in
-              Surat, Gujarat. Founded with a vision to empower businesses
-              through technology, we have grown into a trusted partner for
-              companies across India and the UAE.
+            <p className="mt-5 text-base leading-relaxed text-secondary sm:text-lg">
+              Headquartered in {SITE_CONFIG.location.city}, {SITE_CONFIG.location.region},
+              {" "}{SITE_CONFIG.companyName} partners with ambitious founders and enterprises
+              worldwide. We replace siloed agencies with integrated pods that craft brands,
+              build ultra-fast software, and scale acquisition together.
             </p>
-            <p
-              style={{
-                fontSize: "1.15rem",
-                color: "var(--text-secondary)",
-                lineHeight: 1.8,
-                marginBottom: "3rem",
-              }}
-            >
-              Our team of skilled developers, designers, and digital marketers
-              work collaboratively to deliver solutions that drive real business
-              results. We believe in building long-term relationships with our
-              clients by consistently exceeding expectations.
-            </p>
+          </FadeInView>
+        </div>
+      </section>
 
-            <div className="mission-vision-grid">
-              <div className="service-card" style={{ padding: "2rem" }}>
-                <div style={{ fontSize: "2rem", marginBottom: "1rem" }}>🎯</div>
-                <h3 style={{ marginBottom: "0.75rem" }}>Mission</h3>
-                <p style={{ color: "var(--text-secondary)" }}>
-                  To empower businesses with innovative digital solutions that
-                  drive growth and success.
-                </p>
-              </div>
-              <div className="service-card" style={{ padding: "2rem" }}>
-                <div style={{ fontSize: "2rem", marginBottom: "1rem" }}>👁️</div>
-                <h3 style={{ marginBottom: "0.75rem" }}>Vision</h3>
-                <p style={{ color: "var(--text-secondary)" }}>
-                  To be the most trusted digital transformation partner for
-                  businesses in Gujarat and beyond.
-                </p>
-              </div>
-            </div>
+      <TrustBar />
 
-            <div
-              className="hero-stats"
-              style={{
-                justifyContent: "center",
-                gap: "4rem",
-                borderTop: "1px solid var(--border)",
-                paddingTop: "2rem",
-                flexWrap: "wrap",
-              }}
-            >
-              <div className="stat">
-                <AnimatedCounter target={72} />
-                <span className="stat-label">Projects Completed</span>
-              </div>
-              <div className="stat">
-                <AnimatedCounter target={50} />
-                <span className="stat-label">Happy Clients</span>
-              </div>
-              <div className="stat">
-                <AnimatedCounter target={15} />
-                <span className="stat-label">Team Members</span>
-              </div>
-              <div className="stat">
-                <AnimatedCounter target={5} />
-                <span className="stat-label">Years Experience</span>
-              </div>
-            </div>
+      <section className="border-b border-hairline py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <FadeInView className="max-w-2xl">
+            <span className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-accent">
+              How We Operate
+            </span>
+            <h2 className="mt-3 text-3xl font-bold tracking-[-0.03em] text-primary sm:text-4xl">
+              Four principles behind compounding digital growth.
+            </h2>
+          </FadeInView>
+
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
+            {AGENCY_PRINCIPLES.map((principle) => (
+              <SpotlightCard key={principle.code} className="p-6 sm:p-8">
+                <span className="font-mono text-xs font-semibold text-cyan-accent">
+                  {principle.code}
+                </span>
+                <h3 className="mt-2 text-xl font-bold text-primary">
+                  {principle.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-secondary">
+                  {principle.description}
+                </p>
+              </SpotlightCard>
+            ))}
           </div>
         </div>
       </section>
+
+      <GrowthInquirySection />
     </main>
   );
 }
-

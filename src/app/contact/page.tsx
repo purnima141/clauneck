@@ -1,66 +1,129 @@
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import type { Metadata } from "next";
-import { ContactForm } from "@/components/ContactForm";
-import { FadeIn } from "@/components/FadeIn";
+import { FadeInView } from "@/components/motion/FadeInView";
+import { MultiStepInquiry } from "@/components/ui/MultiStepInquiry";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { SITE_CONFIG } from "@/data/agency-data";
+import { getBreadcrumbSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: "Contact Us",
+  title: "Book a Growth Strategy Call",
   description:
-    "Contact Clauneck Technologies for web development, app development, and digital marketing services in Surat, Gujarat.",
+    "Schedule a Growth Strategy Call with Clauneck Technologies for Website Development, Application Development, Digital Marketing, Brand Building, or a Growth Partner pod.",
+  alternates: {
+    canonical: "/contact",
+  },
+  openGraph: {
+    title: `Book a Growth Strategy Call | ${SITE_CONFIG.companyName}`,
+    description:
+      "Launch your interactive growth inquiry and receive a 90-day product, brand, and acquisition roadmap.",
+    url: `${SITE_CONFIG.domain}/contact`,
+    type: "website",
+  },
 };
 
 export default function ContactPage() {
   return (
-    <main style={{ paddingTop: "120px", minHeight: "60vh" }}>
-      <section style={{ padding: "40px 0 80px" }}>
-        <div className="container">
-          <FadeIn className="section-header">
-            <span className="section-badge">Get In Touch</span>
-            <h2>Contact Us</h2>
-            <p>
-              Ready to start your digital journey? Let&apos;s discuss your
-              project.
+    <main>
+      <JsonLd
+        data={getBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Contact", path: "/contact" },
+        ])}
+      />
+
+      <section className="border-b border-hairline bg-dot-grid py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <FadeInView className="max-w-3xl">
+            <span className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-accent">
+              Growth Strategy Call
+            </span>
+            <h1 className="mt-3 text-4xl font-extrabold tracking-[-0.03em] text-primary sm:text-5xl">
+              Let&apos;s architect your next stage of digital growth.
+            </h1>
+            <p className="mt-5 text-base leading-relaxed text-secondary sm:text-lg">
+              Select your target pillars and timeline in the interactive brief below. Our
+              Principal Architect and Growth Lead respond within one business day.
             </p>
-          </FadeIn>
+          </FadeInView>
+        </div>
+      </section>
 
-          <div className="contact-grid">
-            {/* Left: Contact Info */}
-            <FadeIn className="contact-info-stack">
-              <div className="service-card contact-info-card">
-                <h3>📧 Email</h3>
-                <p>For general inquiries:</p>
-                <a href="mailto:info@claunecktechnologies.com">
-                  info@claunecktechnologies.com
-                </a>
+      <section className="py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-10 lg:grid-cols-12">
+            <FadeInView className="space-y-4 lg:col-span-5">
+              <div className="glass-surface rounded-2xl border border-hairline p-6">
+                <div className="flex items-start gap-3.5">
+                  <Mail className="mt-0.5 h-5 w-5 shrink-0 text-indigo-accent" />
+                  <div>
+                    <h2 className="text-sm font-semibold text-primary">
+                      Growth &amp; Strategy Desk
+                    </h2>
+                    <a
+                      href={`mailto:${SITE_CONFIG.email}`}
+                      className="mt-1 block font-mono text-xs text-cyan-accent hover:underline"
+                    >
+                      {SITE_CONFIG.email}
+                    </a>
+                  </div>
+                </div>
               </div>
 
-              <div className="service-card contact-info-card">
-                <h3>📱 Phone</h3>
-                <p>Call us directly:</p>
-                <a href="tel:+916354661263">+91-6354661263</a>
+              <div className="glass-surface rounded-2xl border border-hairline p-6">
+                <div className="flex items-start gap-3.5">
+                  <Phone className="mt-0.5 h-5 w-5 shrink-0 text-cyan-accent" />
+                  <div>
+                    <h2 className="text-sm font-semibold text-primary">
+                      Direct Partner Line
+                    </h2>
+                    <a
+                      href={`tel:${SITE_CONFIG.phone}`}
+                      className="mt-1 block font-mono text-xs text-primary hover:text-cyan-accent"
+                    >
+                      {SITE_CONFIG.phone}
+                    </a>
+                  </div>
+                </div>
               </div>
 
-              <div className="service-card contact-info-card">
-                <h3>📍 Address</h3>
-                <p>
-                  Surat, Gujarat, India
-                  <br />
-                  🕐 Mon-Fri 9AM-6PM
-                </p>
+              <div className="glass-surface rounded-2xl border border-hairline p-6">
+                <div className="flex items-start gap-3.5">
+                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-emerald-accent" />
+                  <div>
+                    <h2 className="text-sm font-semibold text-primary">
+                      Studio Location
+                    </h2>
+                    <p className="mt-1 text-xs leading-relaxed text-secondary">
+                      {SITE_CONFIG.location.display}
+                    </p>
+                  </div>
+                </div>
               </div>
 
-              <div className="cta-section">
-                <a href="tel:+916354661263" className="btn btn-primary btn-lg">
-                  Call Us Now
-                </a>
+              <div className="glass-surface rounded-2xl border border-hairline p-6">
+                <div className="flex items-start gap-3.5">
+                  <Clock className="mt-0.5 h-5 w-5 shrink-0 text-cyan-accent" />
+                  <div>
+                    <h2 className="text-sm font-semibold text-primary">
+                      Collaboration Window
+                    </h2>
+                    <p className="mt-1 font-mono text-xs text-secondary">
+                      {SITE_CONFIG.location.hours}
+                    </p>
+                  </div>
+                </div>
               </div>
-            </FadeIn>
+            </FadeInView>
 
-            {/* Right: Contact Form */}
-            <ContactForm />
+            <FadeInView delay={0.1} className="lg:col-span-7">
+              <div id="growth-inquiry" className="scroll-mt-24">
+                <MultiStepInquiry />
+              </div>
+            </FadeInView>
           </div>
         </div>
       </section>
     </main>
   );
 }
-
