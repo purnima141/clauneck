@@ -1,8 +1,10 @@
 import {
   AGENCY_FAQS,
+  MOBILE_APP_PORTFOLIO,
   SERVICE_PILLARS,
   SITE_CONFIG,
-} from "@/data/agency-data";
+  WEBSITE_PORTFOLIO,
+} from "@/data/site-content";
 
 export function getOrganizationSchema() {
   return {
@@ -84,6 +86,40 @@ export function getProfessionalServiceSchema() {
       })),
     },
   };
+}
+
+export function getPortfolioSchema() {
+  const websiteSchemas = WEBSITE_PORTFOLIO.map((site) => ({
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: site.name,
+    url: site.url,
+    description: site.summary,
+    genre: site.category,
+    creator: {
+      "@type": "Organization",
+      name: SITE_CONFIG.companyName,
+      url: SITE_CONFIG.domain,
+    },
+  }));
+
+  const appSchemas = MOBILE_APP_PORTFOLIO.map((app) => ({
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: app.name,
+    operatingSystem: "Android",
+    applicationCategory: app.applicationCategory,
+    description: app.summary,
+    installUrl: app.playStoreUrl,
+    url: app.playStoreUrl,
+    author: {
+      "@type": "Organization",
+      name: SITE_CONFIG.companyName,
+      url: SITE_CONFIG.domain,
+    },
+  }));
+
+  return [...websiteSchemas, ...appSchemas];
 }
 
 export function getFaqSchema() {

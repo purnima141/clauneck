@@ -41,7 +41,7 @@ export default function ServicesPage() {
 
       <section className="border-b border-hairline bg-dot-grid py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <FadeInView className="max-w-3xl">
+          <FadeInView immediate yOffset={12} className="max-w-3xl">
             <span className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-accent">
               5 Core Service Pillars
             </span>
@@ -75,12 +75,23 @@ export default function ServicesPage() {
                     <h2 className="mt-3 text-2xl font-bold tracking-[-0.03em] text-primary sm:text-3xl">
                       {pillar.title}
                     </h2>
+                    <div className="mt-1.5 text-base font-medium text-cyan-accent">
+                      {pillar.headline}
+                    </div>
 
                     <p className="mt-4 text-sm leading-relaxed text-secondary sm:text-base">
                       {pillar.aeoDefinition}
                     </p>
 
                     <div className="mt-6 flex flex-wrap gap-2">
+                      {pillar.industryTags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-md border border-hairline bg-surface px-2.5 py-1 font-mono text-xs text-primary"
+                        >
+                          {tag}
+                        </span>
+                      ))}
                       {pillar.stack.map((tech) => (
                         <span
                           key={tech}

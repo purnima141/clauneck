@@ -81,22 +81,33 @@ export default async function ServicePillarPage({ params }: ServiceDetailProps) 
           </Link>
 
           <div className="mt-6 grid items-center gap-10 lg:grid-cols-12">
-            <FadeInView className="lg:col-span-7">
+            <FadeInView immediate yOffset={12} className="lg:col-span-7">
               <span className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-accent">
                 {pillar.eyebrow}
               </span>
               <h1 className="mt-3 text-4xl font-extrabold tracking-[-0.03em] text-primary sm:text-5xl">
                 {pillar.title}
               </h1>
-              <p className="mt-5 text-base leading-relaxed text-secondary sm:text-lg">
+              <p className="mt-3 text-lg font-medium text-cyan-accent">
+                {pillar.headline}
+              </p>
+              <p className="mt-4 text-base leading-relaxed text-secondary sm:text-lg">
                 {pillar.aeoDefinition}
               </p>
 
               <div className="mt-6 flex flex-wrap gap-2">
+                {pillar.industryTags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-md border border-hairline bg-surface-elevated px-3 py-1 font-mono text-xs text-primary"
+                  >
+                    {tag}
+                  </span>
+                ))}
                 {pillar.stack.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-md border border-hairline bg-surface px-3 py-1 font-mono text-xs text-primary"
+                    className="rounded-md border border-hairline bg-surface px-3 py-1 font-mono text-xs text-secondary"
                   >
                     {tech}
                   </span>
@@ -104,7 +115,7 @@ export default async function ServicePillarPage({ params }: ServiceDetailProps) 
               </div>
             </FadeInView>
 
-            <FadeInView delay={0.1} className="lg:col-span-5">
+            <FadeInView immediate delay={0.08} yOffset={12} className="lg:col-span-5">
               <div className="glass-surface rounded-3xl border border-hairline p-6">
                 <div className="flex items-center justify-between border-b border-hairline pb-3">
                   <span className="font-mono text-xs text-muted">TARGET OUTCOME</span>

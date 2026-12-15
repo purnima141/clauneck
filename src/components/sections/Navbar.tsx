@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import { useState, type MouseEvent } from "react";
 import { BrandMark } from "@/components/ui/BrandMark";
 import { useTheme } from "@/components/ui/ThemeProvider";
-import { NAV_ITEMS, SITE_CONFIG } from "@/data/agency-data";
+import { NAV_ITEMS } from "@/data/agency-data";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -30,23 +30,20 @@ export function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-50 px-3 pt-3 sm:px-6">
-      <div className="relative mx-auto max-w-6xl">
-        {/* Floating Glassmorphic Pill */}
+    <header className="sticky top-0 z-50 border-b border-hairline bg-surface shadow-sm">
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Solid Opaque Navbar */}
         <nav
           aria-label="Primary Navigation"
-          className="glass-surface flex h-14 items-center justify-between rounded-full border border-hairline px-3.5 shadow-2xl sm:px-5"
+          className="flex h-20 items-center justify-between"
         >
           {/* Brand */}
           <Link
             href="/"
             onClick={() => setMobileOpen(false)}
-            className="flex items-center gap-2.5 text-primary"
+            className="flex shrink-0 items-center text-primary"
           >
-            <BrandMark className="h-7 w-7" />
-            <span className="font-display text-sm font-bold tracking-tight sm:text-base">
-              {SITE_CONFIG.shortName}
-            </span>
+            <BrandMark priority className="h-24 w-auto sm:h-28" />
           </Link>
 
           {/* Desktop Nav Links */}
@@ -150,7 +147,7 @@ export function Navbar() {
                 prefersReducedMotion ? undefined : { opacity: 0, y: -8 }
               }
               transition={{ duration: 0.18 }}
-              className="glass-surface mt-2.5 rounded-3xl border border-hairline p-4 shadow-2xl lg:hidden"
+              className="border-t border-hairline bg-surface py-4 lg:hidden"
             >
               <div className="space-y-1">
                 {NAV_ITEMS.map((item) => (

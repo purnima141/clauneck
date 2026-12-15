@@ -8,16 +8,8 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <Link href="/" className="inline-flex items-center gap-3">
-              <BrandMark className="h-8 w-8" />
-              <div>
-                <div className="font-display text-base font-bold text-primary">
-                  {SITE_CONFIG.companyName}
-                </div>
-                <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
-                  {SITE_CONFIG.positioning}
-                </div>
-              </div>
+            <Link href="/" className="inline-flex items-center">
+              <BrandMark className="h-24 w-auto sm:h-28" />
             </Link>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-secondary">
               {SITE_CONFIG.description}
@@ -61,6 +53,11 @@ export function Footer() {
               <li>
                 <Link href="/services" className="hover:text-cyan-accent">
                   Services Matrix
+                </Link>
+              </li>
+              <li>
+                <Link href="/process" className="hover:text-cyan-accent">
+                  Growth Process
                 </Link>
               </li>
               <li>

@@ -1,6 +1,6 @@
 # Clauneck Technologies — Digital Growth Partner
 
-> Full-lifecycle Digital Growth Partner uniting Brand Building, Website Development, Application Development, and Digital Marketing under one unified KPI roadmap.
+> Full-lifecycle Digital Growth Partner uniting Website Development, Application Development, Digital Marketing, and Brand Building under one unified KPI roadmap.
 
 - **Website:** https://claunecktechnologies.com
 - **Headquarters:** Surat, Gujarat, India (Global Growth Studio)
@@ -11,28 +11,46 @@
 
 ### 1. Website Development
 - **URL:** https://claunecktechnologies.com/services/website-development
-- **Summary:** Conversion-engineered web applications built with Next.js App Router, TypeScript, and headless CMS architectures enforcing 99+ Core Web Vitals, semantic HTML5, and technical SEO/AEO readiness.
+- **Headline:** High-Velocity Web Platforms Engineered to Convert
+- **Deliverables:** Next.js / React Web Apps, Custom CMS & Admin Dashboards, E-Commerce & Booking Portals, Core Web Vitals & SEO Architecture.
 
 ### 2. Application Development
 - **URL:** https://claunecktechnologies.com/services/application-development
-- **Summary:** Native-grade iOS and Android mobile apps (React Native, Flutter) alongside scalable cloud web software backed by automated E2E suites and 99.9% crash-free reliability.
+- **Headline:** Scalable Android & Cross-Platform Mobile Applications
+- **Deliverables:** Native & Cross-Platform Android/iOS Apps, Admin & Vendor Control Panels, Payment & Subscription Gateways, Push Notifications & Real-Time Sync.
 
 ### 3. Digital Marketing
 - **URL:** https://claunecktechnologies.com/services/digital-marketing
-- **Summary:** Data-driven performance acquisition integrating technical SEO, Answer Engine Optimization (AEO), Google/Meta/LinkedIn paid acquisition, and weekly conversion rate optimization (CRO).
+- **Headline:** Data-Driven Acquisition, SEO & Performance Campaigns
+- **Deliverables:** Search Engine Optimization (SEO & AEO), Google & Meta Performance Ads, App Store Optimization (ASO), Conversion Rate Optimization (CRO).
 
 ### 4. Brand Building
 - **URL:** https://claunecktechnologies.com/services/brand-building
-- **Summary:** Market differentiation through category positioning, custom visual identity systems, tokenized Figma-to-code UI/UX design systems, and WCAG 2.2 AA accessibility.
+- **Headline:** Distinctive Brand Identities That Command Market Trust
+- **Deliverables:** Logo & Visual Identity Systems, Brand Guidelines & Typography, UI/UX Design Systems, Packaging & Social Brand Kits.
 
-### 5. Digital Growth Partner (Flagship Model)
+### 5. Digital Growth Partner (Flagship Engagement)
 - **URL:** https://claunecktechnologies.com/services/digital-growth-partner
-- **Summary:** Dedicated cross-functional growth pod combining brand strategists, Next.js and mobile engineers, and performance marketers under a single quarterly KPI roadmap.
+- **Headline:** Your Dedicated Technology, Brand & Growth Pod
+- **Deliverables:** Dedicated Product & Marketing Team, Monthly Growth Sprints, Continuous Feature Releases, Unified KPI & Revenue Reporting.
+
+## Live Website Portfolio
+- Monaco Marble (Luxury Architectural Surfaces & Stone, UAE): https://monacomarble.ae
+- Krishna Holiday (Travel & Tour Packages): https://krishnaholiday.in
+- Rutvi Tours (Travel, Fleet & Tourism Services): https://rutvitours.com
+- First Choice Diamond (Fine Jewelry & Diamonds): https://firstchoicediamond.co
+
+## Live Mobile Applications (Google Play)
+- Sudeeksha Coaching App (EdTech): https://play.google.com/store/apps/details?id=com.sudeekshacoaching
+- Aarohi Coaching Classes (EdTech): Configurable in src/data/portfolio.ts
+- Noorani Dairy (D2C Dairy & Subscriptions): https://play.google.com/store/apps/details?id=noorani.dairy
+- Loyal Safar (Travel, Cab & Mobility Booking): https://play.google.com/store/apps/details?id=com.loyalsafar
 
 ## Key Routes
 - Home: https://claunecktechnologies.com/
 - Services Overview: https://claunecktechnologies.com/services
-- Case Studies: https://claunecktechnologies.com/case-studies
+- Growth Process: https://claunecktechnologies.com/process
+- Portfolio & Case Studies: https://claunecktechnologies.com/case-studies
 - About Us: https://claunecktechnologies.com/about
 - Book a Growth Strategy Call: https://claunecktechnologies.com/contact
 - XML Sitemap: https://claunecktechnologies.com/sitemap.xml

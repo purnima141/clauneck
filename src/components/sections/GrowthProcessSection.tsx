@@ -6,7 +6,13 @@ import { useRef, useState } from "react";
 import { FadeInView } from "@/components/motion/FadeInView";
 import { GROWTH_PROCESS } from "@/data/agency-data";
 
-export function GrowthProcessSection() {
+interface GrowthProcessSectionProps {
+  showHeading?: boolean;
+}
+
+export function GrowthProcessSection({
+  showHeading = true,
+}: GrowthProcessSectionProps) {
   const prefersReducedMotion = useReducedMotion();
   const containerRef = useRef<HTMLDivElement>(null);
   const [selectedStep, setSelectedStep] = useState(0);
@@ -26,21 +32,23 @@ export function GrowthProcessSection() {
       className="border-b border-hairline bg-dot-grid py-24 sm:py-32"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <FadeInView className="max-w-2xl">
-          <span className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-accent">
-            From Idea to Market Dominance
-          </span>
-          <h2 className="mt-3 text-3xl font-bold tracking-[-0.03em] text-primary sm:text-4xl lg:text-[2.6rem]">
-            How Brand, Engineering, and Marketing compound together.
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-secondary">
-            Instead of sequential handoffs across disconnected vendors, one integrated
-            pod moves seamlessly from positioning and engineering into acquisition and
-            continuous scale.
-          </p>
-        </FadeInView>
+        {showHeading && (
+          <FadeInView className="max-w-2xl">
+            <span className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-accent">
+              From Idea to Market Dominance
+            </span>
+            <h2 className="mt-3 text-3xl font-bold tracking-[-0.03em] text-primary sm:text-4xl lg:text-[2.6rem]">
+              How Brand, Engineering, and Marketing compound together.
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-secondary">
+              Instead of sequential handoffs across disconnected vendors, one integrated
+              pod moves seamlessly from positioning and engineering into acquisition and
+              continuous scale.
+            </p>
+          </FadeInView>
+        )}
 
-        <div className="mt-14 grid gap-10 lg:grid-cols-12">
+        <div className={`${showHeading ? "mt-14" : ""} grid gap-10 lg:grid-cols-12`}>
           {/* Left Scroll-Linked Vertical Timeline */}
           <div className="relative pl-7 lg:col-span-6">
             {/* Static background track */}

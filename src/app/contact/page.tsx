@@ -34,7 +34,7 @@ export default function ContactPage() {
 
       <section className="border-b border-hairline bg-dot-grid py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <FadeInView className="max-w-3xl">
+          <FadeInView immediate yOffset={12} className="max-w-3xl">
             <span className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-accent">
               Growth Strategy Call
             </span>
@@ -52,7 +52,7 @@ export default function ContactPage() {
       <section className="py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-12">
-            <FadeInView className="space-y-4 lg:col-span-5">
+            <FadeInView immediate yOffset={12} className="space-y-4 lg:col-span-5">
               <div className="glass-surface rounded-2xl border border-hairline p-6">
                 <div className="flex items-start gap-3.5">
                   <Mail className="mt-0.5 h-5 w-5 shrink-0 text-indigo-accent" />
@@ -116,7 +116,7 @@ export default function ContactPage() {
               </div>
             </FadeInView>
 
-            <FadeInView delay={0.1} className="lg:col-span-7">
+            <FadeInView immediate delay={0.08} yOffset={12} className="lg:col-span-7">
               <div id="growth-inquiry" className="scroll-mt-24">
                 <MultiStepInquiry />
               </div>
