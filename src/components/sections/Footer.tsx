@@ -9,7 +9,7 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Link href="/" className="inline-flex items-center">
-              <BrandMark className="h-24 w-auto sm:h-28" />
+              <BrandMark className="h-16" imageClassName="h-28 w-auto" />
             </Link>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-secondary">
               {SITE_CONFIG.description}

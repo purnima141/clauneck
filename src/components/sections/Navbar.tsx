@@ -43,7 +43,11 @@ export function Navbar() {
             onClick={() => setMobileOpen(false)}
             className="flex shrink-0 items-center text-primary"
           >
-            <BrandMark priority className="h-24 w-auto sm:h-28" />
+            <BrandMark
+              priority
+              className="h-13 sm:h-14"
+              imageClassName="h-24 w-auto sm:h-26"
+            />
           </Link>
 
           {/* Desktop Nav Links */}
